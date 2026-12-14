@@ -18,7 +18,9 @@
       const el = id === '#top' ? 0 : document.querySelector(id);
       if (el === null) return;
       e.preventDefault();
-      lenis.scrollTo(el, { offset: -76, duration: 1.4 });
+      if (menu && menu.open) menu.open = false;
+      lenis.start();
+      lenis.scrollTo(el, { offset: -76, duration: 1.4, force: true });
     }));
     const menu = document.getElementById('mnav');
     if (menu) menu.addEventListener('toggle', () => (menu.open ? lenis.stop() : lenis.start()));
